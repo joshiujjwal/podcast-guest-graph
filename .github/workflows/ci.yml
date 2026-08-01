@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      # Installs deps and runs `prisma generate` via the postinstall script.
+      # No DATABASE_URL/.env needed here: `prisma generate` only reads the
+      # schema file, and both app routes are force-dynamic (no DB access at
+      # build time) — verified locally by running build/test/lint with
+      # Postgres stopped and no .env present.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

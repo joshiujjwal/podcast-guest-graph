@@ -1,0 +1,62 @@
+// Prisma schema for podcast-guest-graph
+// Data model: bipartite graph of Person <-> Show, joined by Appearance edges.
+// Shape mirrors Podchaser's episodeCredits (creator + podcast + episode + role)
+// so the seed data / adapter can be swapped for live API data without a rewrite.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Person {
+  id                 String       @id @default(cuid())
+  name               String
+  slug               String       @unique
+  imageUrl           String?
+  bio                String?
+  podchaserCreatorId String?      @unique
+  appearances        Appearance[]
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+}
+
+model Show {
+  id                 String       @id @default(cuid())
+  name               String
+  slug               String       @unique
+  imageUrl           String?
+  rssUrl             String?
+  podchaserPodcastId String?      @unique
+  appearances        Appearance[]
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+}
+
+enum AppearanceRole {
+  HOST
+  GUEST
+  CO_HOST
+}
+
+// One row per person-per-episode credit. This is the graph edge:
+// Person --(role, episode)--> Show
+model Appearance {
+  id                String         @id @default(cuid())
+  person            Person         @relation(fields: [personId], references: [id], onDelete: Cascade)
+  personId          String
+  show              Show           @relation(fields: [showId], references: [id], onDelete: Cascade)
+  showId            String
+  role              AppearanceRole
+  episodeTitle      String?
+  episodeUrl        String?
+  airDate           DateTime?
+  podchaserCreditId String?        @unique
+  createdAt         DateTime       @default(now())
+
+  @@index([personId])
+  @@index([showId])
+}

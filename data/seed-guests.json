@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "description": "Illustrative seed data for local development, demos, and tests. High-level guest/host relationships reflect widely-reported public appearances; episode titles and dates are intentionally omitted/generic since they are not sourced from a live API. Replace with real Podchaser API data (see src/lib/podchaser/) before treating this as authoritative.",
+    "shape": "Mirrors Podchaser's creator/podcast/episodeCredit structure so it's a drop-in fixture for the adapter."
+  },
+  "shows": [
+    { "slug": "huberman-lab", "name": "Huberman Lab", "rssUrl": null },
+    { "slug": "joe-rogan-experience", "name": "The Joe Rogan Experience", "rssUrl": null },
+    { "slug": "lex-fridman-podcast", "name": "Lex Fridman Podcast", "rssUrl": null },
+    { "slug": "jocko-podcast", "name": "Jocko Podcast", "rssUrl": null },
+    { "slug": "the-drive", "name": "The Drive", "rssUrl": null }
+  ],
+  "people": [
+    { "slug": "andrew-huberman", "name": "Andrew Huberman", "bio": "Neuroscientist; host of Huberman Lab." },
+    { "slug": "joe-rogan", "name": "Joe Rogan", "bio": "Comedian; host of The Joe Rogan Experience." },
+    { "slug": "lex-fridman", "name": "Lex Fridman", "bio": "Researcher; host of Lex Fridman Podcast." },
+    { "slug": "jocko-willink", "name": "Jocko Willink", "bio": "Retired Navy SEAL; host of Jocko Podcast." },
+    { "slug": "peter-attia", "name": "Peter Attia", "bio": "Physician; host of The Drive." }
+  ],
+  "appearances": [
+    { "personSlug": "andrew-huberman", "showSlug": "huberman-lab", "role": "HOST" },
+    { "personSlug": "andrew-huberman", "showSlug": "joe-rogan-experience", "role": "GUEST" },
+    { "personSlug": "andrew-huberman", "showSlug": "lex-fridman-podcast", "role": "GUEST" },
+
+    { "personSlug": "joe-rogan", "showSlug": "joe-rogan-experience", "role": "HOST" },
+
+    { "personSlug": "lex-fridman", "showSlug": "lex-fridman-podcast", "role": "HOST" },
+    { "personSlug": "lex-fridman", "showSlug": "joe-rogan-experience", "role": "GUEST" },
+
+    { "personSlug": "jocko-willink", "showSlug": "jocko-podcast", "role": "HOST" },
+    { "personSlug": "jocko-willink", "showSlug": "joe-rogan-experience", "role": "GUEST" },
+
+    { "personSlug": "peter-attia", "showSlug": "the-drive", "role": "HOST" },
+    { "personSlug": "peter-attia", "showSlug": "huberman-lab", "role": "GUEST" },
+    { "personSlug": "peter-attia", "showSlug": "joe-rogan-experience", "role": "GUEST" }
+  ]
+}
