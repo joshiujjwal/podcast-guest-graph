@@ -67,6 +67,13 @@ tests/              # Vitest unit tests (mirrors src/)
 docs/               # feature spec + architecture decision records
 ```
 
+## Analytics (disabled by default)
+
+The optional GA4 integration is inactive unless a verified public measurement
+ID is configured. It is restricted to the canonical production host and the
+reviewed homepage. See [activation prerequisites and limitations](docs/analytics.md)
+before configuring Vercel; no GA4 stream or account settings have been verified.
+
 ## Contributing
 
 - Practice red/green TDD: write a failing test first, then implement until it passes.
